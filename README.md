@@ -1,7 +1,9 @@
 # FP&A Profitability & Market Trends Dashboard (Tableau)
 
+**Case study:** https://tcampayne.github.io/projects/fpa-dashboard/ · **Live dashboard:** [Tableau Public](https://public.tableau.com/views/Company_Performance_Dashboard/d1_PerformanceOverview)
+
 ## 📊 Overview
-An interactive Tableau dashboard analyzing 20+ years of company financial performance across industries. 
+An interactive Tableau dashboard analyzing company financial performance across industries for fiscal years 2000–2023. 
 The project focuses on revenue, profitability, R&D, advertising spend, employee efficiency, and geographic performance.
 
 ## 🎯 Business Questions
@@ -14,10 +16,20 @@ The project focuses on revenue, profitability, R&D, advertising spend, employee 
 
 ## 🛠 Tools & Skills
 - Tableau (Calculated Fields, Parameters, Sets, LOD Expressions)
-- Data Cleaning (SQL & Excel)
+- Data Cleaning (Excel)
 - Data Visualization & Dashboard Design
 - Regression Analysis
 - Financial & Profitability Analysis
+
+## 📁 Data source
+
+Annual company-level financial data for U.S. and Canadian public companies, fiscal years 2000–2023, in USD millions, supplied as a spreadsheet. **The original provider and its license terms have not yet been verified**, so the underlying data is not redistributed in this repository. The dashboard and screenshots show aggregated views only.
+
+## ⚠️ Limitations
+
+- Findings are descriptive associations across firms of very different sizes, not causal effects.
+- Preparation was done in Excel and Tableau; there is no scripted pipeline, so refreshes are manual.
+- Some location views show totals that appear to be summed across years; this is under review.
 
 ## 🧹 Data Cleaning & Preparation
 
@@ -65,8 +77,6 @@ Companies lacking meaningful or sufficient financial data were excluded to preve
 - **Live Dashboard:**  
   [View on Tableau Public](https://public.tableau.com/views/Company_Performance_Dashboard/d1_PerformanceOverview)
   
-- **Download Workbook:**  
-  📦 Download the Tableau Packaged Workbook (`.twbx`) from the **Releases** section of this repository.
 
 ## 📂 Repository Contents
 
