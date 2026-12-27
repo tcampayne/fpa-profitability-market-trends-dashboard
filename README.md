@@ -8,7 +8,7 @@ Which spending moves with profit? A two-view Tableau dashboard covering two deca
 
 ## The answer
 
-Advertising is the closest match for sales. R&D is the closest match for profit. Long-term debt matches neither.
+In the Tableau Drivers view, advertising had the highest R² with sales and R&D had the highest with profit among the three measures compared.
 
 | R² with | Sales | Profit |
 | --- | ---: | ---: |
@@ -16,7 +16,7 @@ Advertising is the closest match for sales. R&D is the closest match for profit.
 | R&D | 24% | **39%** |
 | Long-term debt | 6% | 5% |
 
-Each value comes from a separate trend line across companies. Large companies spend more on everything, so this shows what moves together, not what causes profit. I would use it to pick the next question, not to set a budget.
+Each value comes from a separate trend line across companies. The fits show associations and are sensitive to differences in company size. I would use them to decide which relationships to investigate further.
 
 ## What the dashboard does
 
