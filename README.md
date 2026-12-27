@@ -1,94 +1,45 @@
-# FP&A Profitability & Market Trends Dashboard (Tableau)
+# FP&A Profitability Dashboard
 
-**Case study:** https://tcampayne.github.io/projects/fpa-dashboard/ · **Live dashboard:** [Tableau Public](https://public.tableau.com/views/Company_Performance_Dashboard/d1_PerformanceOverview)
+Which spending moves with profit? A two-view Tableau dashboard covering two decades of public-company financials.
 
-## 📊 Overview
-An interactive Tableau dashboard analyzing company financial performance across industries for fiscal years 2000–2023. 
-The project focuses on revenue, profitability, R&D, advertising spend, employee efficiency, and geographic performance.
+**[Live dashboard](https://public.tableau.com/views/Company_Performance_Dashboard/d1_PerformanceOverview)** · [Case study](https://tcampayne.github.io/projects/fpa-dashboard/)
 
-## 🎯 Business Questions
-- How have key business metrics changed over time across industries?
-- What drives revenue and profit across industries?
-- How do high-profit companies differ from low-profit companies?
-- Which expense categories most strongly impact profitability?
-- How does performance vary by location?
-- How can companies maximize their profit?
+![Drivers view: how advertising, R&D and long-term debt line up with sales and profit](images/dashboard_drivers.png)
 
-## 🛠 Tools & Skills
-- Tableau (Calculated Fields, Parameters, Sets, LOD Expressions)
-- Data Cleaning (Excel)
-- Data Visualization & Dashboard Design
-- Regression Analysis
-- Financial & Profitability Analysis
+## The answer
 
-## 📁 Data source
+Advertising is the closest match for sales. R&D is the closest match for profit. Long-term debt matches neither.
 
-Annual company-level financial data for U.S. and Canadian public companies, fiscal years 2000–2023, in USD millions, supplied as a spreadsheet. The original provider isn't documented, so the analysis makes no claims about coverage beyond the years and fields shown.
+| R² with | Sales | Profit |
+| --- | ---: | ---: |
+| Advertising | **36%** | 30% |
+| R&D | 24% | **39%** |
+| Long-term debt | 6% | 5% |
 
-## ⚠️ Limitations
+Each value comes from a separate trend line across companies. Large companies spend more on everything, so this shows what moves together, not what causes profit. I would use it to pick the next question, not to set a budget.
 
-- Findings are descriptive associations across firms of very different sizes, not causal effects.
-- Preparation was done in Excel and Tableau; there is no scripted pipeline, so refreshes are manual.
-- Some location views show totals that appear to be summed across years; this is under review.
+## What the dashboard does
 
-## 🧹 Data Cleaning & Preparation
+- **Overview:** sales, ad spend, R&D, headcount and profit over time for a chosen industry, plus the top five companies by revenue each year.
+- **Drivers:** trend lines for a chosen expense, high- and low-profit companies compared, results by location, and profit per employee.
 
-### Missing Values
-Several financial and company-level fields (Assets, Cash, Long-Term Debt, Net Income, Sales, R&D, and State/Province) contained missing values. Tableau automatically treats these as `NULL`. These values were left unchanged unless required for specific calculations to avoid introducing bias or artificial assumptions.
+![Overview: KPI tiles, top companies by revenue and profit over time](images/dashboard_overview.png)
 
-### Outliers
-Large spikes in sales, expenses, and profit were retained, as they reflect legitimate performance from large-cap firms rather than data errors. Removing these values would have distorted industry-level and aggregate analyses.
+## Data and preparation
 
-### Inconsistent Entries
-The *Employees* field contained decimal values due to source formatting issues. Employee counts were rounded to whole numbers in Excel prior to ingestion to ensure logical consistency.
+- Annual public-company financials in USD millions, mainly fiscal years 2000–2023. The spreadsheet's original provider isn't documented.
+- Missing values stay missing instead of being filled in.
+- Very large companies are kept. They are real, but they pull hard on the trend lines.
+- Calculated fields show values in millions, billions or trillions.
+- "High profit" means net income above $10 million in a year. Every field is defined in the [data dictionary](docs/data_dictionary.pdf).
 
-### Data Types & Structure
-- Year fields were standardized and treated consistently for time-series analysis.
-- Financial metrics were enforced as continuous measures to support aggregation, trend analysis, and regression modeling in Tableau.
+## Limitations
 
-### Financial Scale Normalization
-Most monetary fields in the raw dataset were recorded in **millions**, which limited interpretability at higher aggregation levels. To improve clarity and executive readability:
-- All financial measures were dynamically converted to **millions, billions, or trillions** using SQL-style logic in Tableau calculated fields.
-- These calculations ensured consistent scaling across KPIs, charts, tooltips, and dashboards while preserving underlying values.
+- No controls for company size, industry or time.
+- The overview tiles follow the industry filter, but the top-companies table covers every industry.
+- Location totals reach the trillions, which suggests values summed across years. I draw no conclusions from that view.
+- Preparation was done in Excel and Tableau, so refreshing the data is manual.
 
-> Example logic used for financial scaling:
-> - Convert values dynamically based on magnitude (Millions → Billions → Trillions)
-> - Conditional logic ensured both positive and negative values retained correct scale formatting.
-> - Applied consistently across KPIs and tooltips
+## Built with
 
-### Exclusions
-Companies lacking meaningful or sufficient financial data were excluded to prevent skewed results and ensure analytical integrity.
-
-## 📌 Key Features
-- KPI overview with trend sparklines
-- Revenue segmentation (High vs. Low Sales Companies)
-- Profit drivers & regression analysis
-- Profitability by state/province (interactive map)
-- Employee profitability ranking
-- Dynamic year and metric parameters
-
-## 📷 Dashboard Preview
-
-<img src="images/dashboard_overview.png" width="800">
-
-<img src="images/dashboard_drivers.png" width="800">
-
-## 🔗 How to View
-- **Live Dashboard:**  
-  [View on Tableau Public](https://public.tableau.com/views/Company_Performance_Dashboard/d1_PerformanceOverview)
-  
-
-## 📂 Repository Contents
-
-- **README.md** – Project overview, methodology, and insights
-- **images/** – Dashboard screenshots used for preview and documentation  
-  - `dashboard_overview.png` – Performance Overview dashboard  
-  - `dashboard_drivers.png` – Drivers dashboard  
-- **docs/**  
-  - `data_dictionary.pdf` – Definitions and descriptions of all fields used in the analysis  
-  - `insights_recommendations.pdf` – Key findings, business recommendations, and limitations
-
-> The interactive Tableau workbook is published on **Tableau Public** and linked above for full exploration.
-
-## 👤 Author
-Tristen Campayne  
+Tableau (calculated fields, LOD expressions, parameters, sets, trend lines) and Excel.
