@@ -23,7 +23,7 @@ The project focuses on revenue, profitability, R&D, advertising spend, employee 
 
 ## 📁 Data source
 
-Annual company-level financial data for U.S. and Canadian public companies, fiscal years 2000–2023, in USD millions, supplied as a spreadsheet. **The original provider and its license terms have not yet been verified**, so the underlying data is not redistributed in this repository. The dashboard and screenshots show aggregated views only.
+Annual company-level financial data for U.S. and Canadian public companies, fiscal years 2000–2023, in USD millions, supplied as a spreadsheet. The original provider isn't documented, so the analysis makes no claims about coverage beyond the years and fields shown.
 
 ## ⚠️ Limitations
 
